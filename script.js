@@ -60,31 +60,33 @@ async function saveToGist(data) {
 }
 // THEME ENGINE
 const THEMES = [
-    { bg1:'#6B0F2A', bg2:'#FFF4E0', bg3:'#D4AF6A', bodyText:'#2B2024',
-      card:'linear-gradient(160deg,#FFFDF9 0%,#FCE8EE 100%)', cardBorder:'#8B1E3F', cardShadow:'rgba(139,30,63,0.4)',
-      heading:'#8B1E3F', btnBg:'linear-gradient(135deg,#FFFDF9 0%,#F3D6DE 100%)', btnBorder:'#8B1E3F', btnText:'#8B1E3F', btnShadow:'rgba(139,30,63,0.3)',
-      accent:'#D4AF6A', hero1:'#FFFDF9', hero2:'#F3D6DE', hero3:'#E8A0B8', heroBorder:'#8B1E3F', heroNumber:'#8B1E3F', heroGlow:'rgba(232,160,184,0.5)',
-      badgeBg:'#FFFDF9ee', badgeBorder:'#8B1E3F', inputBg:'#FFFDF9', inputBorder:'#E8A0B8', inputText:'#2B2024' },
-    { bg1:'#E8537E', bg2:'#FFFFFF', bg3:'#FFD1DC', bodyText:'#5B0F2B',
-      card:'linear-gradient(160deg,#FFFFFF 0%,#FFE4EF 100%)', cardBorder:'#E8537E', cardShadow:'rgba(232,83,126,0.4)',
-      heading:'#B8446A', btnBg:'linear-gradient(135deg,#FFFFFF 0%,#FFD1DC 100%)', btnBorder:'#E8537E', btnText:'#B8446A', btnShadow:'rgba(232,83,126,0.3)',
-      accent:'#FF9EBF', hero1:'#FFFFFF', hero2:'#FFE4EF', hero3:'#FFB6CE', heroBorder:'#E8537E', heroNumber:'#B8446A', heroGlow:'rgba(232,83,126,0.45)',
-      badgeBg:'#FFFFFFee', badgeBorder:'#E8537E', inputBg:'#FFFFFF', inputBorder:'#FFB6CE', inputText:'#5B0F2B' },
-    { bg1:'#F8D5DE', bg2:'#F0B8C5', bg3:'#B8446A', bodyText:'#2B2024',
-      card:'linear-gradient(160deg,#FFF8FA 0%,#F8D5DE 100%)', cardBorder:'#8B1E3F', cardShadow:'rgba(139,30,63,0.35)',
-      heading:'#5B0F2B', btnBg:'linear-gradient(135deg,#FFF8FA 0%,#F8D5DE 100%)', btnBorder:'#8B1E3F', btnText:'#5B0F2B', btnShadow:'rgba(139,30,63,0.28)',
-      accent:'#E8A0B8', hero1:'#FFF8FA', hero2:'#F8D5DE', hero3:'#E8A0B8', heroBorder:'#8B1E3F', heroNumber:'#5B0F2B', heroGlow:'rgba(139,30,63,0.35)',
-      badgeBg:'#FFF8FAee', badgeBorder:'#8B1E3F', inputBg:'#FFF8FA', inputBorder:'#E8A0B8', inputText:'#2B2024' },
-    { bg1:'#9B7FC7', bg2:'#F8BBD9', bg3:'#FFFFFF', bodyText:'#3D2159',
-      card:'linear-gradient(160deg,#FDF8FF 0%,#F3E4FA 100%)', cardBorder:'#8B5EB3', cardShadow:'rgba(139,94,179,0.4)',
-      heading:'#7B4DA8', btnBg:'linear-gradient(135deg,#FFFFFF 0%,#F3D6F0 100%)', btnBorder:'#8B5EB3', btnText:'#7B4DA8', btnShadow:'rgba(139,94,179,0.3)',
-      accent:'#F8BBD9', hero1:'#FDF8FF', hero2:'#F8BBD9', hero3:'#D9B8F0', heroBorder:'#8B5EB3', heroNumber:'#7B4DA8', heroGlow:'rgba(179,157,219,0.5)',
-      badgeBg:'#FDF8FFee', badgeBorder:'#8B5EB3', inputBg:'#FDF8FF', inputBorder:'#C9A6E8', inputText:'#3D2159' },
-    { bg1:'#4A0A1E', bg2:'#D4AF6A', bg3:'#FFF4E0', bodyText:'#2B2024',
-      card:'linear-gradient(160deg,#FFF9EC 0%,#F5E0B8 100%)', cardBorder:'#8B1E3F', cardShadow:'rgba(74,10,30,0.5)',
-      heading:'#5B0F2B', btnBg:'linear-gradient(135deg,#FFF9EC 0%,#F5E0B8 100%)', btnBorder:'#8B1E3F', btnText:'#5B0F2B', btnShadow:'rgba(74,10,30,0.35)',
-      accent:'#D4AF6A', hero1:'#FFF9EC', hero2:'#F5E0B8', hero3:'#D4AF6A', heroBorder:'#5B0F2B', heroNumber:'#5B0F2B', heroGlow:'rgba(212,175,106,0.6)',
-      badgeBg:'#FFF9ECee', badgeBorder:'#8B1E3F', inputBg:'#FFF9EC', inputBorder:'#D4AF6A', inputText:'#2B2024' }
+    // Premium palette — deep emerald, warm ivory, champagne gold, soft blush, charcoal.
+    // The 5-second cycle still runs, but only shifts the background warmth, never the brand colours.
+    { bg1:'#0B3B2E', bg2:'#FBF7EE', bg3:'#E3CFA2', bodyText:'#1F2421',
+      card:'linear-gradient(165deg,#FFFDF8 0%,#F7F1E6 100%)', cardBorder:'#0F5A44', cardShadow:'rgba(11,59,46,0.22)',
+      heading:'#0B3B2E', btnBg:'linear-gradient(180deg,#FFFDF8 0%,#F5EEE1 100%)', btnBorder:'#C9A96E', btnText:'#0B3B2E', btnShadow:'rgba(11,59,46,0.12)',
+      accent:'#C9A96E', hero1:'#FFFDF8', hero2:'#F5EEE1', hero3:'#E9C4C4', heroBorder:'#C9A96E', heroNumber:'#0B3B2E', heroGlow:'rgba(201,169,110,0.30)',
+      badgeBg:'#FFFDF8ee', badgeBorder:'#C9A96E', inputBg:'#FFFDF8', inputBorder:'#E3CFA2', inputText:'#1F2421' },
+    { bg1:'#0F4D3A', bg2:'#FAF4EE', bg3:'#E9C4C4', bodyText:'#1F2421',
+      card:'linear-gradient(165deg,#FFFDF8 0%,#F8EFEA 100%)', cardBorder:'#0F5A44', cardShadow:'rgba(11,59,46,0.22)',
+      heading:'#0B3B2E', btnBg:'linear-gradient(180deg,#FFFDF8 0%,#F5EEE1 100%)', btnBorder:'#C9A96E', btnText:'#0B3B2E', btnShadow:'rgba(11,59,46,0.12)',
+      accent:'#C9A96E', hero1:'#FFFDF8', hero2:'#F6ECE6', hero3:'#E9C4C4', heroBorder:'#C9A96E', heroNumber:'#0B3B2E', heroGlow:'rgba(233,196,196,0.38)',
+      badgeBg:'#FFFDF8ee', badgeBorder:'#C9A96E', inputBg:'#FFFDF8', inputBorder:'#E6CFC8', inputText:'#1F2421' },
+    { bg1:'#0B3B2E', bg2:'#F8F2E6', bg3:'#D9BE8A', bodyText:'#1F2421',
+      card:'linear-gradient(165deg,#FFFDF8 0%,#F6EEDF 100%)', cardBorder:'#0F5A44', cardShadow:'rgba(11,59,46,0.22)',
+      heading:'#0B3B2E', btnBg:'linear-gradient(180deg,#FFFDF8 0%,#F5EEE1 100%)', btnBorder:'#C9A96E', btnText:'#0B3B2E', btnShadow:'rgba(11,59,46,0.12)',
+      accent:'#C9A96E', hero1:'#FFFDF8', hero2:'#F3EADA', hero3:'#E3CFA2', heroBorder:'#C9A96E', heroNumber:'#0B3B2E', heroGlow:'rgba(201,169,110,0.36)',
+      badgeBg:'#FFFDF8ee', badgeBorder:'#C9A96E', inputBg:'#FFFDF8', inputBorder:'#E3CFA2', inputText:'#1F2421' },
+    { bg1:'#082A20', bg2:'#F7F2E9', bg3:'#D8C3A0', bodyText:'#1F2421',
+      card:'linear-gradient(165deg,#FFFDF8 0%,#F4EFE5 100%)', cardBorder:'#0F5A44', cardShadow:'rgba(11,59,46,0.22)',
+      heading:'#0B3B2E', btnBg:'linear-gradient(180deg,#FFFDF8 0%,#F5EEE1 100%)', btnBorder:'#C9A96E', btnText:'#0B3B2E', btnShadow:'rgba(11,59,46,0.12)',
+      accent:'#C9A96E', hero1:'#FFFDF8', hero2:'#F2ECE1', hero3:'#E9C4C4', heroBorder:'#C9A96E', heroNumber:'#0B3B2E', heroGlow:'rgba(15,90,68,0.18)',
+      badgeBg:'#FFFDF8ee', badgeBorder:'#C9A96E', inputBg:'#FFFDF8', inputBorder:'#DDD0B8', inputText:'#1F2421' },
+    { bg1:'#134D3C', bg2:'#FBF6F0', bg3:'#EAD3CF', bodyText:'#1F2421',
+      card:'linear-gradient(165deg,#FFFDF8 0%,#F9F1EC 100%)', cardBorder:'#0F5A44', cardShadow:'rgba(11,59,46,0.22)',
+      heading:'#0B3B2E', btnBg:'linear-gradient(180deg,#FFFDF8 0%,#F5EEE1 100%)', btnBorder:'#C9A96E', btnText:'#0B3B2E', btnShadow:'rgba(11,59,46,0.12)',
+      accent:'#C9A96E', hero1:'#FFFDF8', hero2:'#F7EEE8', hero3:'#EBD3CF', heroBorder:'#C9A96E', heroNumber:'#0B3B2E', heroGlow:'rgba(233,196,196,0.34)',
+      badgeBg:'#FFFDF8ee', badgeBorder:'#C9A96E', inputBg:'#FFFDF8', inputBorder:'#E6CFC8', inputText:'#1F2421' }
 ];
 
 let currentThemeIndex = 0;
@@ -463,13 +465,13 @@ function startThemeCycler() {
     ];
 
     const WHEEL_SLICES = [
-        { key: 'kiss',     emoji: '💋', label: 'Kiss',        fill: '#8B1E3F', text: '#FFFDF9' },
-        { key: 'compli',   emoji: '🥰', label: 'Compliment',  fill: '#F3D6DE', text: '#5B0F2B' },
-        { key: 'joke',     emoji: '😂', label: 'Joke',        fill: '#D4AF6A', text: '#2B2024' },
-        { key: 'letter',   emoji: '💌', label: 'Love Letter', fill: '#E8A0B8', text: '#5B0F2B' },
-        { key: 'memory',   emoji: '📸', label: 'Memory',      fill: '#FFFDF9', text: '#8B1E3F' },
-        { key: 'iloveyou', emoji: '❤️', label: 'I Love You',  fill: '#B8446A', text: '#FFFDF9' },
-        { key: 'surprise', emoji: '🎁', label: 'Surprise',    fill: '#F3D6DE', text: '#5B0F2B' }
+        { key: 'kiss',     emoji: '💋', label: 'Kiss',        fill: '#0F5A44', text: '#FBF5EA' },
+        { key: 'compli',   emoji: '🥰', label: 'Compliment',  fill: '#FBF5EA', text: '#0B3B2E' },
+        { key: 'joke',     emoji: '😂', label: 'Joke',        fill: '#C9A96E', text: '#1F2421' },
+        { key: 'letter',   emoji: '💌', label: 'Love Letter', fill: '#F0D5D3', text: '#0B3B2E' },
+        { key: 'memory',   emoji: '📸', label: 'Memory',      fill: '#0B3B2E', text: '#E3CFA2' },
+        { key: 'iloveyou', emoji: '❤️', label: 'I Love You',  fill: '#EBDDBF', text: '#0B3B2E' },
+        { key: 'surprise', emoji: '🎁', label: 'Surprise',    fill: '#B8955A', text: '#1F2421' }
     ];
 
     const COMPLIMENTS = [
@@ -946,15 +948,15 @@ function startThemeCycler() {
             if (!ctx || !canvas) return;
             ctx.clearRect(0, 0, canvas.width, canvas.height);
             const grad = ctx.createLinearGradient(0, 0, 0, canvas.height);
-            grad.addColorStop(0, 'rgba(255, 253, 249, 0.6)');
-            grad.addColorStop(1, 'rgba(243, 214, 222, 0.6)');
+            grad.addColorStop(0, 'rgba(255, 253, 248, 0.6)');
+            grad.addColorStop(1, 'rgba(240, 213, 211, 0.55)');
             ctx.fillStyle = grad; ctx.fillRect(0, 0, canvas.width, canvas.height);
             particles.forEach(function (p) {
                 ctx.globalAlpha = p.life / 30; ctx.fillStyle = p.color;
                 ctx.beginPath(); ctx.arc(p.x, p.y, 3, 0, Math.PI * 2); ctx.fill();
             });
             ctx.globalAlpha = 1;
-            ctx.fillStyle = '#8B1E3F'; ctx.shadowColor = '#E8A0B8'; ctx.shadowBlur = 14;
+            ctx.fillStyle = '#0F5A44'; ctx.shadowColor = '#C9A96E'; ctx.shadowBlur = 14;
             ctx.beginPath(); roundRect(ctx, basketX, canvas.height - basketH - 5, basketW, basketH, 12); ctx.fill();
             ctx.shadowBlur = 0;
             ctx.textAlign = 'left';
@@ -966,12 +968,12 @@ function startThemeCycler() {
                 else ctx.fillText('❤️', wobbleX, h.y);
             });
             if (combo >= 3) {
-                ctx.font = 'bold 20px sans-serif'; ctx.fillStyle = '#8B1E3F'; ctx.textAlign = 'center';
+                ctx.font = 'bold 20px sans-serif'; ctx.fillStyle = '#0B3B2E'; ctx.textAlign = 'center';
                 ctx.fillText('🔥 x' + combo, canvas.width / 2, 45); ctx.textAlign = 'left';
             }
-            ctx.font = 'bold 18px sans-serif'; ctx.fillStyle = '#8B1E3F';
+            ctx.font = 'bold 18px sans-serif'; ctx.fillStyle = '#0B3B2E';
             ctx.fillText('❤️ ' + score, 10, 40);
-            ctx.font = 'bold 12px sans-serif'; ctx.fillStyle = '#5B0F2B';
+            ctx.font = 'bold 12px sans-serif'; ctx.fillStyle = '#0F5A44';
             ctx.fillText('Best: ' + highScore, 10, 60);
         }
         function endGame() {
@@ -1024,7 +1026,7 @@ function startThemeCycler() {
                 } else if (mem.type === "image" && mem.image) {
                     const img = document.createElement('img');
                     img.src = mem.image; img.alt = mem.title; img.loading = "lazy";
-                    img.onerror = function () { img.style.background = '#F3D6DE'; img.alt = '💗'; };
+                    img.onerror = function () { img.style.background = '#F0D5D3'; img.alt = '💗'; };
                     img.style.cursor = 'pointer';
                     img.addEventListener('click', function () { if (img.requestFullscreen) img.requestFullscreen(); });
                     card.appendChild(img);
@@ -1238,180 +1240,461 @@ function startThemeCycler() {
             renderFuturePlans();
         }
 
-        // WHEEL
+        // WHEEL — premium redesign (customisable rewards, fair draw, sound)
         const wheelCanvas = document.getElementById('wheelCanvas');
         const wheelCtx = wheelCanvas ? wheelCanvas.getContext('2d') : null;
         const spinBtn = document.getElementById('spinBtn');
         const spinAgainBtn = document.getElementById('spinAgainBtn');
         const wheelResult = document.getElementById('wheelResult');
+        const wheelStage = document.querySelector('#wheelScreen .wheel-stage');
+        const wheelPointer = document.getElementById('wheelPointer');
+        const wheelBulbs = document.getElementById('wheelBulbs');
+        const wheelSoundBtn = document.getElementById('wheelSoundBtn');
+        const wheelEditBtn = document.getElementById('wheelEditBtn');
+        const wheelEditor = document.getElementById('wheelEditor');
+        const wheelEditorList = document.getElementById('wheelEditorList');
+        const wheelEditorError = document.getElementById('wheelEditorError');
 
-        function drawWheel(rotationRad) {
+        const WHEEL_STORE_KEY = 'lovequest_wheel_rewards';
+        const WHEEL_SOUND_KEY = 'lovequest_wheel_sound';
+        const WHEEL_GIST_FILE = 'lovequest-wheel.json';   // separate file — notes & plans file is never touched
+        const WHEEL_MIN = 2, WHEEL_MAX = 12;
+        const BUILTIN_INFO = {
+            kiss: 'Original reward: sends 5 kisses 😘',
+            compli: 'Original reward: a random compliment',
+            joke: 'Original reward: a random joke',
+            letter: 'Original reward: a random love letter',
+            memory: 'Original reward: a random memory',
+            iloveyou: 'Original reward: big heart + “I love you”',
+            surprise: 'Original reward: a random surprise'
+        };
+        // Balanced segment palette: dark and light tones alternate so labels stay readable
+        const SEG_DARK  = [{ fill: '#0F5A44', text: '#FBF5EA' }, { fill: '#0B3B2E', text: '#E3CFA2' }, { fill: '#1B6B53', text: '#FBF5EA' }];
+        const SEG_LIGHT = [{ fill: '#FBF5EA', text: '#0B3B2E' }, { fill: '#F0D5D3', text: '#0B3B2E' }, { fill: '#EBDDBF', text: '#0B3B2E' }];
+        const SEG_ODD_LAST = { fill: '#B8955A', text: '#1F2421' };
+
+        function defaultWheelSlices() {
+            return WHEEL_SLICES.map(function (s) { return { key: s.key, emoji: s.emoji, label: s.label, message: '' }; });
+        }
+        function sanitizeSlices(list) {
+            if (!Array.isArray(list)) return null;
+            const out = [];
+            list.forEach(function (s) {
+                if (!s || typeof s !== 'object') return;
+                const key = (typeof s.key === 'string' && (BUILTIN_INFO[s.key] || s.key === 'custom')) ? s.key : 'custom';
+                const emoji = String(s.emoji == null ? '' : s.emoji).trim().slice(0, 8) || '💝';
+                const label = String(s.label == null ? '' : s.label).trim().slice(0, 20) || 'Reward';
+                const message = String(s.message == null ? '' : s.message).trim().slice(0, 600);
+                out.push({ key: key, emoji: emoji, label: label, message: message });
+            });
+            return out.length >= WHEEL_MIN ? out.slice(0, WHEEL_MAX) : null;
+        }
+        function loadWheelSlices() {
+            try {
+                const saved = sanitizeSlices(JSON.parse(localStorage.getItem(WHEEL_STORE_KEY) || 'null'));
+                if (saved) return saved;
+            } catch (e) {}
+            return defaultWheelSlices();
+        }
+        let wheelSlices = loadWheelSlices();
+
+        function segColors(i, n) {
+            if (n % 2 === 1 && n > 2 && i === n - 1) return SEG_ODD_LAST;
+            return i % 2 === 0 ? SEG_DARK[(i / 2) % 3] : SEG_LIGHT[((i - 1) / 2) % 3];
+        }
+
+        // Pull the shared reward list from the Gist (its own file) so edits made on one phone show on the other
+        (async function syncWheelFromGist() {
+            try {
+                const res = await fetch('https://api.github.com/gists/' + GIST_ID, { headers: { 'Authorization': 'token ' + GITHUB_TOKEN } });
+                if (!res.ok) return;
+                const gist = await res.json();
+                const file = gist.files && gist.files[WHEEL_GIST_FILE];
+                if (!file || !file.content) return;
+                const remote = sanitizeSlices(JSON.parse(file.content).slices);
+                if (!remote) return;
+                wheelSlices = remote;
+                localStorage.setItem(WHEEL_STORE_KEY, JSON.stringify(remote));
+                if (currentScreen === 'wheel' && !wheelSpinning) drawWheel(0);
+            } catch (e) { console.warn('Wheel sync skipped:', e); }
+        })();
+        async function saveWheelToGist(list) {
+            try {
+                const bodyObj = { files: {} };
+                bodyObj.files[WHEEL_GIST_FILE] = { content: JSON.stringify({ slices: list }, null, 2) };
+                const res = await fetch('https://api.github.com/gists/' + GIST_ID, {
+                    method: 'PATCH',
+                    headers: { 'Authorization': 'token ' + GITHUB_TOKEN, 'Content-Type': 'application/json' },
+                    body: JSON.stringify(bodyObj)
+                });
+                return res.ok;
+            } catch (e) { return false; }
+        }
+
+        // ---------- Sound (generated in the browser, no files) ----------
+        let wheelSoundOn = localStorage.getItem(WHEEL_SOUND_KEY) !== '0';
+        let wheelAudio = null;
+        let lastTickAt = 0;
+        function ensureAudio() {
+            if (!wheelSoundOn) return null;
+            try {
+                if (!wheelAudio) {
+                    const AC = window.AudioContext || window.webkitAudioContext;
+                    if (!AC) return null;
+                    wheelAudio = new AC();
+                }
+                if (wheelAudio.state === 'suspended') wheelAudio.resume();
+            } catch (e) { return null; }
+            return wheelAudio;
+        }
+        function playTone(freq, start, dur, vol, type) {
+            const ac = wheelAudio; if (!ac) return;
+            const o = ac.createOscillator(), g = ac.createGain();
+            o.type = type || 'sine';
+            o.frequency.setValueAtTime(freq, ac.currentTime + start);
+            g.gain.setValueAtTime(0.0001, ac.currentTime + start);
+            g.gain.exponentialRampToValueAtTime(vol, ac.currentTime + start + 0.008);
+            g.gain.exponentialRampToValueAtTime(0.0001, ac.currentTime + start + dur);
+            o.connect(g); g.connect(ac.destination);
+            o.start(ac.currentTime + start); o.stop(ac.currentTime + start + dur + 0.02);
+        }
+        function playTick() {
+            if (!wheelSoundOn || !wheelAudio) return;
+            const now = performance.now();
+            if (now - lastTickAt < 35) return;
+            lastTickAt = now;
+            playTone(2100, 0, 0.035, 0.05, 'triangle');
+        }
+        function playWin() {
+            if (!wheelSoundOn || !wheelAudio) return;
+            [1046.5, 1318.5, 1568, 2093].forEach(function (f, i) { playTone(f, i * 0.11, 0.7, 0.07, 'sine'); });
+        }
+        function updateSoundBtn() {
+            if (!wheelSoundBtn) return;
+            wheelSoundBtn.textContent = wheelSoundOn ? '🔊 Sound on' : '🔇 Sound off';
+            wheelSoundBtn.setAttribute('aria-pressed', wheelSoundOn ? 'true' : 'false');
+        }
+        if (wheelSoundBtn) {
+            updateSoundBtn();
+            wheelSoundBtn.addEventListener('click', function () {
+                wheelSoundOn = !wheelSoundOn;
+                localStorage.setItem(WHEEL_SOUND_KEY, wheelSoundOn ? '1' : '0');
+                updateSoundBtn();
+                if (wheelSoundOn && ensureAudio()) playTick();
+            });
+        }
+
+        // ---------- Rim lights ----------
+        if (wheelBulbs && !wheelBulbs.children.length) {
+            for (let i = 0; i < 20; i++) {
+                const b = document.createElement('span');
+                b.className = 'wheel-bulb' + (i % 2 ? ' odd' : '');
+                b.style.transform = 'rotate(' + (i * 18) + 'deg) translateY(calc(var(--wheel-r) * -1))';
+                wheelBulbs.appendChild(b);
+            }
+        }
+
+        // ---------- Drawing (wheel is drawn once; spinning only rotates it) ----------
+        let wheelCssSize = 0;
+        function fitText(ctx, text, maxW, size, minSize, weight, family) {
+            let s = size;
+            ctx.font = weight + ' ' + s + 'px ' + family;
+            while (ctx.measureText(text).width > maxW && s > minSize) { s -= 1; ctx.font = weight + ' ' + s + 'px ' + family; }
+            if (ctx.measureText(text).width <= maxW) return text;
+            let t = text;
+            while (t.length > 1 && ctx.measureText(t + '…').width > maxW) t = t.slice(0, -1);
+            return t + '…';
+        }
+        function drawWheel() {
             if (!wheelCtx || !wheelCanvas) return;
-            const W = wheelCanvas.width;
-            const H = wheelCanvas.height;
-            const cx = W / 2, cy = H / 2;
-            const radius = Math.min(W, H) / 2 - 12;
-            wheelCtx.clearRect(0, 0, W, H);
-            wheelCtx.beginPath();
-            wheelCtx.arc(cx, cy, radius + 8, 0, Math.PI * 2);
-            const outerGrad = wheelCtx.createLinearGradient(0, 0, W, H);
-            outerGrad.addColorStop(0, '#D4AF6A');
-            outerGrad.addColorStop(0.5, '#8B1E3F');
-            outerGrad.addColorStop(1, '#D4AF6A');
-            wheelCtx.fillStyle = outerGrad;
-            wheelCtx.fill();
-            const sliceAngle = (Math.PI * 2) / WHEEL_SLICES.length;
-            const offset = rotationRad - Math.PI / 2 - sliceAngle / 2;
-            WHEEL_SLICES.forEach(function (slice, i) {
+            const size = wheelCssSize || 460;
+            const ctx = wheelCtx;
+            const cx = size / 2, cy = size / 2;
+            const radius = size / 2 - 2;
+            const n = wheelSlices.length;
+            const sliceAngle = (Math.PI * 2) / n;
+            const offset = -Math.PI / 2 - sliceAngle / 2;
+            ctx.clearRect(0, 0, size, size);
+            const sansFamily = '-apple-system, "SF Pro Text", "Segoe UI", Roboto, sans-serif';
+            wheelSlices.forEach(function (slice, i) {
+                const col = segColors(i, n);
                 const start = offset + i * sliceAngle;
                 const end = start + sliceAngle;
-                wheelCtx.beginPath();
-                wheelCtx.moveTo(cx, cy);
-                wheelCtx.arc(cx, cy, radius, start, end);
-                wheelCtx.closePath();
-                wheelCtx.fillStyle = slice.fill;
-                wheelCtx.fill();
-                wheelCtx.lineWidth = 2;
-                wheelCtx.strokeStyle = 'rgba(255,253,249,0.6)';
-                wheelCtx.stroke();
-                wheelCtx.save();
-                wheelCtx.translate(cx, cy);
-                wheelCtx.rotate(start + sliceAngle / 2);
-                wheelCtx.textAlign = 'right';
-                wheelCtx.textBaseline = 'middle';
-                wheelCtx.fillStyle = slice.text;
-                wheelCtx.font = 'bold 26px "Segoe UI Emoji","Apple Color Emoji",sans-serif';
-                wheelCtx.fillText(slice.emoji, radius - 32, 0);
-                wheelCtx.font = 'bold 15px "Segoe UI", Quicksand, sans-serif';
-                wheelCtx.fillText(slice.label, radius - 74, 0);
-                wheelCtx.restore();
+                ctx.beginPath();
+                ctx.moveTo(cx, cy);
+                ctx.arc(cx, cy, radius, start, end);
+                ctx.closePath();
+                ctx.fillStyle = col.fill;
+                ctx.fill();
+                // soft depth: lighter towards the rim, darker at the hub
+                const shade = ctx.createRadialGradient(cx, cy, radius * 0.2, cx, cy, radius);
+                shade.addColorStop(0, 'rgba(0,0,0,0.18)');
+                shade.addColorStop(0.55, 'rgba(0,0,0,0)');
+                shade.addColorStop(1, 'rgba(255,255,255,0.10)');
+                ctx.fillStyle = shade;
+                ctx.fill();
+                // label + emoji along the slice
+                ctx.save();
+                ctx.translate(cx, cy);
+                ctx.rotate(start + sliceAngle / 2);
+                ctx.textAlign = 'right';
+                ctx.textBaseline = 'middle';
+                const emojiSize = Math.max(14, Math.min(26, radius * 0.105));
+                ctx.font = emojiSize + 'px "Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",sans-serif';
+                ctx.fillStyle = col.text;
+                ctx.fillText(slice.emoji, radius - radius * 0.06, 1);
+                const labelRight = radius - radius * 0.06 - emojiSize * 1.45;
+                const labelMax = labelRight - radius * 0.36;   // stay clear of the centre button
+                const chord = 2 * labelRight * Math.sin(sliceAngle / 2);
+                const startSize = Math.max(10, Math.min(17, radius * 0.085, chord * 0.42));
+                const txt = fitText(ctx, slice.label, labelMax, Math.round(startSize), 9, '700', sansFamily);
+                ctx.fillStyle = col.text;
+                ctx.fillText(txt, labelRight, 1);
+                ctx.restore();
             });
-            wheelCtx.beginPath();
-            wheelCtx.arc(cx, cy, radius * 0.30, 0, Math.PI * 2);
-            wheelCtx.fillStyle = '#FFFDF9';
-            wheelCtx.fill();
-            wheelCtx.lineWidth = 4;
-            wheelCtx.strokeStyle = '#D4AF6A';
-            wheelCtx.stroke();
+            // fine champagne separators
+            ctx.save();
+            ctx.strokeStyle = 'rgba(227,207,162,0.95)';
+            ctx.lineWidth = Math.max(1.5, size / 260);
+            for (let i = 0; i < n; i++) {
+                const a = offset + i * sliceAngle;
+                ctx.beginPath();
+                ctx.moveTo(cx + Math.cos(a) * radius * 0.2, cy + Math.sin(a) * radius * 0.2);
+                ctx.lineTo(cx + Math.cos(a) * radius, cy + Math.sin(a) * radius);
+                ctx.stroke();
+                // small gold stud on the edge
+                ctx.beginPath();
+                ctx.arc(cx + Math.cos(a) * (radius - size * 0.018), cy + Math.sin(a) * (radius - size * 0.018), Math.max(2, size / 150), 0, Math.PI * 2);
+                ctx.fillStyle = '#E3CFA2';
+                ctx.fill();
+            }
+            ctx.restore();
+            // inner gold ring
+            ctx.beginPath();
+            ctx.arc(cx, cy, radius * 0.205, 0, Math.PI * 2);
+            ctx.lineWidth = Math.max(2, size / 180);
+            ctx.strokeStyle = '#C9A96E';
+            ctx.stroke();
+        }
+        function setWheelTransform(rad) {
+            if (wheelCanvas) wheelCanvas.style.transform = 'rotate(' + rad + 'rad)';
         }
         function initWheel() {
             if (!wheelCanvas) return;
             requestAnimationFrame(function () {
-                const rect = wheelCanvas.getBoundingClientRect();
-                const dpr = window.devicePixelRatio || 1;
-                const size = Math.min(rect.width, rect.height) || 460;
-                wheelCanvas.width = size * dpr;
-                wheelCanvas.height = size * dpr;
+                // layout size (not affected by the wheel's rotation or the screen's 3D entrance)
+                const dpr = Math.min(window.devicePixelRatio || 1, 3);
+                const size = Math.round(Math.min(wheelCanvas.offsetWidth, wheelCanvas.offsetHeight)) || 460;
+                wheelCssSize = size;
+                wheelCanvas.width = Math.round(size * dpr);
+                wheelCanvas.height = Math.round(size * dpr);
                 if (wheelCtx) wheelCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
-                drawWheel(wheelRotation);
+                drawWheel();
+                setWheelTransform(wheelRotation);
                 if (wheelResult) wheelResult.classList.add('hidden');
+                if (wheelStage) wheelStage.classList.remove('spinning', 'won');
                 if (spinBtn) { spinBtn.disabled = false; wheelSpinning = false; }
             });
+            if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () { if (currentScreen === 'wheel') drawWheel(); });
+        }
+
+        // Fair, unbiased pick: every reward has exactly the same chance
+        function fairIndex(n) {
+            try {
+                if (window.crypto && window.crypto.getRandomValues) {
+                    const buf = new Uint32Array(1);
+                    const limit = Math.floor(4294967296 / n) * n;
+                    let v;
+                    do { window.crypto.getRandomValues(buf); v = buf[0]; } while (v >= limit);
+                    return v % n;
+                }
+            } catch (e) {}
+            return Math.floor(Math.random() * n);
+        }
+        function sliceUnderPointer(rot, n) {
+            const sliceAngle = (Math.PI * 2) / n;
+            const a = (((-rot + sliceAngle / 2) % (Math.PI * 2)) + Math.PI * 2) % (Math.PI * 2);
+            return Math.floor(a / sliceAngle) % n;
         }
         function spinWheel() {
             if (!wheelCanvas || !wheelCtx || wheelSpinning) return;
+            if (wheelEditor && !wheelEditor.classList.contains('hidden')) return;
             wheelSpinning = true;
+            ensureAudio();
             if (spinBtn) spinBtn.disabled = true;
             if (wheelResult) wheelResult.classList.add('hidden');
-            const sliceCount = WHEEL_SLICES.length;
+            if (wheelStage) { wheelStage.classList.remove('won'); wheelStage.classList.add('spinning'); }
+            const reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+            const sliceCount = wheelSlices.length;
             const sliceAngle = (Math.PI * 2) / sliceCount;
-            const winningIndex = Math.floor(Math.random() * sliceCount);
-            const targetAngle = (Math.PI * 2) * 6 + (Math.PI * 2 - winningIndex * sliceAngle);
-            const startAngle = wheelRotation % (Math.PI * 2);
+            const winningIndex = fairIndex(sliceCount);
+            const jitter = (Math.random() - 0.5) * sliceAngle * 0.7;   // land somewhere inside the slice, never on a line
+            const TWO_PI = Math.PI * 2;
+            const startAngle = ((wheelRotation % TWO_PI) + TWO_PI) % TWO_PI;
+            const want = (((-winningIndex * sliceAngle + jitter) % TWO_PI) + TWO_PI) % TWO_PI;
+            const delta = ((want - startAngle) % TWO_PI + TWO_PI) % TWO_PI;
+            const spins = reduce ? 2 : 7;
+            const targetAngle = startAngle + spins * TWO_PI + delta;
+            const windUp = reduce ? 0 : 0.14;
+            const windMs = reduce ? 0 : 320;
+            const duration = reduce ? 1600 : 6400;
             const startTime = performance.now();
-            const duration = 5200;
-            function easeOutCubic(t) { return 1 - Math.pow(1 - t, 3); }
+            let lastIdx = sliceUnderPointer(startAngle, sliceCount);
+            let kick = 0;
+            function easeOutQuart(t) { return 1 - Math.pow(1 - t, 4); }
             function frame(now) {
                 const elapsed = now - startTime;
-                const t = Math.min(1, elapsed / duration);
-                const eased = easeOutCubic(t);
-                const current = startAngle + (targetAngle - startAngle) * eased;
+                let current;
+                if (elapsed < windMs) {
+                    const w = elapsed / windMs;
+                    current = startAngle - windUp * Math.sin(w * Math.PI / 2);
+                } else {
+                    const t = Math.min(1, (elapsed - windMs) / duration);
+                    const from = startAngle - windUp;
+                    current = from + (targetAngle - from) * easeOutQuart(t);
+                }
                 wheelRotation = current;
-                drawWheel(current);
-                if (t < 1) requestAnimationFrame(frame);
-                else { wheelRotation = current % (Math.PI * 2); finishSpin(winningIndex); }
+                setWheelTransform(current);
+                const idx = sliceUnderPointer(current, sliceCount);
+                if (idx !== lastIdx) { lastIdx = idx; kick = 1; playTick(); }
+                if (wheelPointer) {
+                    wheelPointer.style.transform = 'translateX(-50%) rotate(' + (-22 * kick).toFixed(2) + 'deg)';
+                    kick *= 0.82;
+                }
+                if (elapsed < windMs + duration) requestAnimationFrame(frame);
+                else {
+                    wheelRotation = current % TWO_PI;
+                    setWheelTransform(wheelRotation);
+                    if (wheelPointer) wheelPointer.style.transform = '';
+                    finishSpin(winningIndex);
+                }
             }
             requestAnimationFrame(frame);
         }
         function finishSpin(winningIndex) {
-            const slice = WHEEL_SLICES[winningIndex];
+            const slice = wheelSlices[winningIndex];
+            if (wheelStage) { wheelStage.classList.remove('spinning'); wheelStage.classList.add('won'); }
+            playWin();
+            if (navigator.vibrate) { try { navigator.vibrate(18); } catch (e) {} }
             burstHearts(wheelCanvas, 24);
-            showWheelResult(slice);
-            wheelSpinning = false;
-            if (spinBtn) spinBtn.disabled = false;
+            setTimeout(function () {
+                showWheelResult(slice);
+                wheelSpinning = false;
+                if (spinBtn) spinBtn.disabled = false;
+            }, 380);
+        }
+        function addResultConfetti() {
+            if (!wheelResult) return;
+            const old = wheelResult.querySelector('.result-confetti');
+            if (old) old.remove();
+            const box = document.createElement('div');
+            box.className = 'result-confetti';
+            box.setAttribute('aria-hidden', 'true');
+            const colors = ['#C9A96E', '#E3CFA2', '#F0D5D3', '#0F5A44', '#FBF5EA'];
+            for (let i = 0; i < 22; i++) {
+                const p = document.createElement('i');
+                p.style.left = (Math.random() * 100).toFixed(1) + '%';
+                p.style.background = colors[i % colors.length];
+                p.style.animationDelay = (Math.random() * 0.5).toFixed(2) + 's';
+                p.style.animationDuration = (1.6 + Math.random() * 1.2).toFixed(2) + 's';
+                p.style.setProperty('--cx', ((Math.random() - 0.5) * 80).toFixed(0) + 'px');
+                p.style.setProperty('--cr', ((Math.random() - 0.5) * 720).toFixed(0) + 'deg');
+                box.appendChild(p);
+            }
+            wheelResult.appendChild(box);
+            setTimeout(function () { if (box.parentNode) box.remove(); }, 3400);
         }
         function showWheelResult(slice) {
             if (!wheelResult) return;
             const titleEl = document.getElementById('resultTitle');
             const bodyEl = document.getElementById('resultBody');
             const kissesEl = document.getElementById('resultKisses');
+            const emojiEl = document.getElementById('resultEmoji');
             if (kissesEl) kissesEl.innerHTML = '';
             let titleText = '', bodyText = '';
-            switch (slice.key) {
-                case 'kiss':
-                    titleText = '💋 KISS';
-                    bodyText = 'You just received kisses from me! 😘\n\n"Save these until I can give you the real ones." ❤️';
-                    if (kissesEl) for (let i = 0; i < 5; i++) { const s = document.createElement('span'); s.textContent = '😘'; kissesEl.appendChild(s); }
-                    break;
-                case 'compli':
-                    titleText = '🥰 COMPLIMENT';
-                    bodyText = COMPLIMENTS[Math.floor(Math.random() * COMPLIMENTS.length)];
-                    break;
-                case 'joke':
-                    titleText = '😂 JOKE';
-                    bodyText = JOKES[Math.floor(Math.random() * JOKES.length)];
-                    break;
-                case 'letter':
-                    titleText = '💌 LOVE LETTER';
-                    bodyText = LOVE_LETTERS[Math.floor(Math.random() * LOVE_LETTERS.length)];
-                    break;
-                case 'memory': {
-                    titleText = '📸 MEMORY';
-                    const m = memories[Math.floor(Math.random() * memories.length)];
-                    bodyText = (m ? m.title + '\n\n' + m.full : 'A little memory of us ❤️');
-                    break;
-                }
-                case 'iloveyou':
-                    titleText = '❤️ I LOVE YOU';
-                    bodyText = 'Three words will never be enough to explain how much you mean to me.';
-                    if (kissesEl) {
-                        const big = document.createElement('div');
-                        big.className = 'result-heart-big';
-                        big.textContent = '❤️';
-                        kissesEl.appendChild(big);
+            const def = WHEEL_SLICES.find(function (d) { return d.key === slice.key; });
+            const renamed = !def || def.emoji !== slice.emoji || def.label !== slice.label;
+            if (slice.message) {
+                // A message written in the editor replaces the reward text
+                titleText = slice.emoji + ' ' + slice.label.toUpperCase();
+                bodyText = slice.message;
+            } else if (slice.key === 'custom') {
+                titleText = slice.emoji + ' ' + slice.label.toUpperCase();
+                bodyText = 'A little surprise from me, just for you. ❤️';
+            } else {
+                switch (slice.key) {
+                    case 'kiss':
+                        titleText = '💋 KISS';
+                        bodyText = 'You just received kisses from me! 😘\n\n"Save these until I can give you the real ones." ❤️';
+                        if (kissesEl) for (let i = 0; i < 5; i++) { const s = document.createElement('span'); s.textContent = '😘'; kissesEl.appendChild(s); }
+                        break;
+                    case 'compli':
+                        titleText = '🥰 COMPLIMENT';
+                        bodyText = COMPLIMENTS[Math.floor(Math.random() * COMPLIMENTS.length)];
+                        break;
+                    case 'joke':
+                        titleText = '😂 JOKE';
+                        bodyText = JOKES[Math.floor(Math.random() * JOKES.length)];
+                        break;
+                    case 'letter':
+                        titleText = '💌 LOVE LETTER';
+                        bodyText = LOVE_LETTERS[Math.floor(Math.random() * LOVE_LETTERS.length)];
+                        break;
+                    case 'memory': {
+                        titleText = '📸 MEMORY';
+                        const m = memories[Math.floor(Math.random() * memories.length)];
+                        bodyText = (m ? m.title + '\n\n' + m.full : 'A little memory of us ❤️');
+                        break;
                     }
-                    break;
-                case 'surprise': {
-                    const pick = SURPRISE_POOL[Math.floor(Math.random() * SURPRISE_POOL.length)];
-                    titleText = '🎁 SURPRISE — ' + pick.toUpperCase();
-                    switch (pick) {
-                        case 'kiss':
-                            bodyText = 'A surprise kiss just for you! 😘\n\n"Save these until I can give you the real ones." ❤️';
-                            if (kissesEl) for (let i = 0; i < 5; i++) { const s = document.createElement('span'); s.textContent = '😘'; kissesEl.appendChild(s); }
-                            break;
-                        case 'letter': bodyText = LOVE_LETTERS[Math.floor(Math.random() * LOVE_LETTERS.length)]; break;
-                        case 'memory': {
-                            const m = memories[Math.floor(Math.random() * memories.length)];
-                            bodyText = (m ? m.title + '\n\n' + m.full : 'A little memory of us ❤️');
-                            break;
+                    case 'iloveyou':
+                        titleText = '❤️ I LOVE YOU';
+                        bodyText = 'Three words will never be enough to explain how much you mean to me.';
+                        if (kissesEl) {
+                            const big = document.createElement('div');
+                            big.className = 'result-heart-big';
+                            big.textContent = '❤️';
+                            kissesEl.appendChild(big);
                         }
-                        case 'iloveyou':
-                            bodyText = 'I LOVE YOU. More than yesterday, less than tomorrow. ❤️';
-                            if (kissesEl) {
-                                const big = document.createElement('div');
-                                big.className = 'result-heart-big';
-                                big.textContent = '❤️';
-                                kissesEl.appendChild(big);
+                        break;
+                    case 'surprise': {
+                        const pick = SURPRISE_POOL[Math.floor(Math.random() * SURPRISE_POOL.length)];
+                        titleText = '🎁 SURPRISE — ' + pick.toUpperCase();
+                        switch (pick) {
+                            case 'kiss':
+                                bodyText = 'A surprise kiss just for you! 😘\n\n"Save these until I can give you the real ones." ❤️';
+                                if (kissesEl) for (let i = 0; i < 5; i++) { const s = document.createElement('span'); s.textContent = '😘'; kissesEl.appendChild(s); }
+                                break;
+                            case 'letter': bodyText = LOVE_LETTERS[Math.floor(Math.random() * LOVE_LETTERS.length)]; break;
+                            case 'memory': {
+                                const m = memories[Math.floor(Math.random() * memories.length)];
+                                bodyText = (m ? m.title + '\n\n' + m.full : 'A little memory of us ❤️');
+                                break;
                             }
-                            break;
-                        case 'compli':
-                        default: bodyText = COMPLIMENTS[Math.floor(Math.random() * COMPLIMENTS.length)];
+                            case 'iloveyou':
+                                bodyText = 'I LOVE YOU. More than yesterday, less than tomorrow. ❤️';
+                                if (kissesEl) {
+                                    const big = document.createElement('div');
+                                    big.className = 'result-heart-big';
+                                    big.textContent = '❤️';
+                                    kissesEl.appendChild(big);
+                                }
+                                break;
+                            case 'compli':
+                            default: bodyText = COMPLIMENTS[Math.floor(Math.random() * COMPLIMENTS.length)];
+                        }
+                        if (renamed) titleText = slice.emoji + ' ' + slice.label.toUpperCase() + ' — ' + pick.toUpperCase();
+                        break;
                     }
                 }
+                if (renamed && slice.key !== 'surprise') titleText = slice.emoji + ' ' + slice.label.toUpperCase();
             }
+            if (emojiEl) emojiEl.textContent = slice.emoji;
             if (titleEl) titleEl.textContent = titleText;
             if (bodyEl) bodyEl.textContent = bodyText;
-            wheelResult.classList.remove('hidden');
+            wheelResult.classList.remove('hidden', 'reveal');
+            void wheelResult.offsetWidth;   // restart the reveal animation
+            wheelResult.classList.add('reveal');
+            addResultConfetti();
             setTimeout(function () {
                 if (wheelResult && wheelResult.scrollIntoView) {
                     wheelResult.scrollIntoView({ behavior: 'smooth', block: 'center' });
@@ -1429,9 +1712,104 @@ function startThemeCycler() {
         window.addEventListener('resize', function () {
             if (wheelResizeTimer) clearTimeout(wheelResizeTimer);
             wheelResizeTimer = setTimeout(function () {
-                if (currentScreen === 'wheel') initWheel();
+                if (currentScreen === 'wheel' && !wheelSpinning) initWheel();
             }, 200);
         });
+
+        // ---------- Reward editor ----------
+        let editorDraft = [];
+        if (wheelEditor && wheelEditor.parentNode !== document.body) document.body.appendChild(wheelEditor);  // so the sheet always covers the screen
+        function renderEditor() {
+            if (!wheelEditorList) return;
+            wheelEditorList.innerHTML = '';
+            editorDraft.forEach(function (s, i) {
+                const row = document.createElement('div');
+                row.className = 'we-row';
+                const top = document.createElement('div');
+                top.className = 'we-row-top';
+                const emoji = document.createElement('input');
+                emoji.type = 'text'; emoji.className = 'we-emoji'; emoji.maxLength = 8; emoji.value = s.emoji;
+                emoji.setAttribute('aria-label', 'Emoji');
+                emoji.addEventListener('input', function () { editorDraft[i].emoji = emoji.value; });
+                const label = document.createElement('input');
+                label.type = 'text'; label.className = 'we-label'; label.maxLength = 20; label.value = s.label;
+                label.placeholder = 'Reward name'; label.setAttribute('aria-label', 'Reward name');
+                label.addEventListener('input', function () { editorDraft[i].label = label.value; });
+                const del = document.createElement('button');
+                del.type = 'button'; del.className = 'we-del'; del.textContent = '✕';
+                del.setAttribute('aria-label', 'Remove ' + (s.label || 'reward'));
+                del.disabled = editorDraft.length <= WHEEL_MIN;
+                del.addEventListener('click', function () {
+                    if (editorDraft.length <= WHEEL_MIN) return;
+                    editorDraft.splice(i, 1);
+                    renderEditor();
+                });
+                top.appendChild(emoji); top.appendChild(label); top.appendChild(del);
+                const msg = document.createElement('textarea');
+                msg.className = 'we-msg'; msg.rows = 2; msg.maxLength = 600; msg.value = s.message;
+                msg.placeholder = s.key === 'custom' ? 'What should she see when this wins? (required)' : 'Optional — leave empty to keep the original reward';
+                msg.addEventListener('input', function () { editorDraft[i].message = msg.value; });
+                const info = document.createElement('div');
+                info.className = 'we-info';
+                info.textContent = BUILTIN_INFO[s.key] || 'Your own reward';
+                row.appendChild(top); row.appendChild(msg); row.appendChild(info);
+                wheelEditorList.appendChild(row);
+            });
+            const addBtn = document.getElementById('wheelAddBtn');
+            if (addBtn) addBtn.disabled = editorDraft.length >= WHEEL_MAX;
+            const countEl = document.getElementById('wheelEditorCount');
+            if (countEl) countEl.textContent = editorDraft.length + ' / ' + WHEEL_MAX + ' rewards';
+        }
+        function openEditor() {
+            if (!wheelEditor || wheelSpinning) return;
+            editorDraft = wheelSlices.map(function (s) { return Object.assign({}, s); });
+            if (wheelEditorError) wheelEditorError.textContent = '';
+            renderEditor();
+            wheelEditor.classList.remove('hidden');
+            document.body.classList.add('wheel-editor-open');
+        }
+        function closeEditor() {
+            if (!wheelEditor) return;
+            wheelEditor.classList.add('hidden');
+            document.body.classList.remove('wheel-editor-open');
+        }
+        if (wheelEditBtn) wheelEditBtn.addEventListener('click', openEditor);
+        const wheelEditorClose = document.getElementById('wheelEditorClose');
+        if (wheelEditorClose) wheelEditorClose.addEventListener('click', closeEditor);
+        if (wheelEditor) wheelEditor.addEventListener('click', function (e) { if (e.target === wheelEditor) closeEditor(); });
+        const wheelAddBtn = document.getElementById('wheelAddBtn');
+        if (wheelAddBtn) wheelAddBtn.addEventListener('click', function () {
+            if (editorDraft.length >= WHEEL_MAX) return;
+            editorDraft.push({ key: 'custom', emoji: '💝', label: '', message: '' });
+            renderEditor();
+            const labels = wheelEditorList ? wheelEditorList.querySelectorAll('.we-label') : [];
+            if (labels.length) { const last = labels[labels.length - 1]; last.focus(); if (last.scrollIntoView) last.scrollIntoView({ block: 'center' }); }
+        });
+        const wheelResetBtn = document.getElementById('wheelResetBtn');
+        if (wheelResetBtn) wheelResetBtn.addEventListener('click', function () {
+            if (!confirm('Bring back the original 7 rewards? Your changes will be replaced.')) return;
+            editorDraft = defaultWheelSlices();
+            if (wheelEditorError) wheelEditorError.textContent = '';
+            renderEditor();
+        });
+        const wheelSaveBtn = document.getElementById('wheelSaveBtn');
+        if (wheelSaveBtn) wheelSaveBtn.addEventListener('click', async function () {
+            const missingName = editorDraft.findIndex(function (s) { return !String(s.label || '').trim(); });
+            if (missingName !== -1) { if (wheelEditorError) wheelEditorError.textContent = 'Please give reward ' + (missingName + 1) + ' a name.'; return; }
+            const missingMsg = editorDraft.findIndex(function (s) { return s.key === 'custom' && !String(s.message || '').trim(); });
+            if (missingMsg !== -1) { if (wheelEditorError) wheelEditorError.textContent = 'Please write a message for “' + editorDraft[missingMsg].label.trim() + '”.'; return; }
+            const clean = sanitizeSlices(editorDraft);
+            if (!clean) { if (wheelEditorError) wheelEditorError.textContent = 'The wheel needs at least ' + WHEEL_MIN + ' rewards.'; return; }
+            wheelSlices = clean;
+            localStorage.setItem(WHEEL_STORE_KEY, JSON.stringify(clean));
+            drawWheel();
+            if (wheelResult) wheelResult.classList.add('hidden');
+            closeEditor();
+            showPopup('💚 Wheel saved');
+            const ok = await saveWheelToGist(clean);
+            if (!ok) showPopup('Saved on this phone — sync will retry next time you save');
+        });
+
 
         // ============================================================
         // LOVE EXPERIENCE
@@ -1651,11 +2029,11 @@ function startThemeCycler() {
                     if (mem.type === 'image' && mem.image) {
                         const img = document.createElement('img');
                         img.src = mem.image; img.alt = mem.title; img.loading = 'lazy';
-                        img.onerror = function () { img.style.background = 'linear-gradient(135deg,#F3D6DE,#E8A0B8)'; };
+                        img.onerror = function () { img.style.background = 'linear-gradient(135deg,#FBF5EA,#F0D5D3)'; };
                         b.appendChild(img);
                     } else {
                         const ph = document.createElement('div');
-                        ph.style.cssText = 'width:100%;height:100%;display:flex;align-items:center;justify-content:center;font-size:2.4rem;background:linear-gradient(135deg,#F3D6DE,#E8A0B8);';
+                        ph.style.cssText = 'width:100%;height:100%;display:flex;align-items:center;justify-content:center;font-size:2.4rem;background:linear-gradient(135deg,#FBF5EA,#F0D5D3);';
                         ph.textContent = '📸';
                         b.appendChild(ph);
                     }
@@ -2245,5 +2623,464 @@ function startThemeCycler() {
                 sessionStorage.removeItem('lovequest_auth');
             }
         });
+    });
+})();
+
+
+/* ============================================================
+   🌌 3D EXPERIENCE (added)
+   Self-contained: uses its own names (prefix lq3d), reads no app
+   data, and never touches storage, Gist sync or game logic.
+   If Three.js can't load, the 3D scenes are skipped and the rest
+   of the site works exactly as before.
+   ============================================================ */
+(function () {
+    "use strict";
+
+    var reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    /* Phone power profile: phones draw the 3D scenes at 30 fps with lighter
+       geometry and resolution. Motion is time-based, so everything moves at
+       the same speed as before — just with fewer frames for the GPU to draw. */
+    var isPhone = !!(window.matchMedia && (window.matchMedia('(max-width: 768px)').matches || window.matchMedia('(pointer: coarse)').matches));
+    var FRAME_MS = isPhone ? 1000 / 30 : 0;   // 0 = every display frame (desktop unchanged)
+    var lowBattery = false;                    // set below if the browser reports low battery
+    var K = 1;                                 // frame-time factor (1 = one 60 fps frame)
+    function lerpK(a) { return 1 - Math.pow(1 - a, K); } // same easing feel at any frame rate
+
+    function onReady(fn) {
+        if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', fn);
+        else fn();
+    }
+
+    function isShown(el) {
+        if (!el || !el.isConnected) return false;
+        if (el.classList.contains('hidden')) return false;
+        if (el.style.display === 'none') return false;
+        return true;
+    }
+
+    function cssColor(name, fallback) {
+        var v = getComputedStyle(document.documentElement).getPropertyValue(name).trim();
+        return /^#([0-9a-f]{3}|[0-9a-f]{6})$/i.test(v) ? v : fallback;
+    }
+
+    /* ---------- 1. Screen transitions ---------- */
+    function initScreenTransitions() {
+        if (reduceMotion || !window.MutationObserver) return;
+        var screens = document.querySelectorAll('.screen');
+        screens.forEach(function (screen) {
+            var wasActive = screen.classList.contains('active');
+            screen.addEventListener('animationend', function (e) {
+                if (e.target === screen && e.animationName === 'lq3dScreenIn' && screen.classList.contains('lq3d-enter')) screen.classList.remove('lq3d-enter');
+            });
+            new MutationObserver(function () {
+                var isActive = screen.classList.contains('active');
+                if (isActive && !wasActive) {
+                    if (screen.classList.contains('lq3d-enter')) screen.classList.remove('lq3d-enter');
+                    void screen.offsetWidth;
+                    screen.classList.add('lq3d-enter');
+                } else if (!isActive && screen.classList.contains('lq3d-enter')) {
+                    // only touch the class when needed, so the observer never re-triggers itself
+                    screen.classList.remove('lq3d-enter');
+                }
+                wasActive = isActive;
+            }).observe(screen, { attributes: true, attributeFilter: ['class'] });
+        });
+    }
+
+    /* ---------- 2. Card tilt & depth ---------- */
+    var TILT_SELECTOR = '.days-hero, .letter-card, .note-card, .plan-card, .wheel-result-card, .open-letter-paper, .video-card';
+    var MAX_TILT = 9; // degrees
+
+    function initCardTilt() {
+        if (reduceMotion) return;
+        var active = null;
+        var resetTimers = new WeakMap();
+
+        function setTilt(el, rx, ry) {
+            el.style.setProperty('--lq3d-rx', rx.toFixed(2) + 'deg');
+            el.style.setProperty('--lq3d-ry', ry.toFixed(2) + 'deg');
+        }
+
+        function start(el) {
+            var t = resetTimers.get(el);
+            if (t) { cancelAnimationFrame(t); resetTimers.delete(el); }
+            el.classList.add('lq3d-tilt');
+        }
+
+        function update(el, clientX, clientY) {
+            var r = el.getBoundingClientRect();
+            if (!r.width || !r.height) return;
+            var px = Math.min(Math.max((clientX - r.left) / r.width, 0), 1) - 0.5;
+            var py = Math.min(Math.max((clientY - r.top) / r.height, 0), 1) - 0.5;
+            setTilt(el, -py * MAX_TILT * 2, px * MAX_TILT * 2);
+        }
+
+        function release(el) {
+            if (!el) return;
+            var rx = parseFloat(el.style.getPropertyValue('--lq3d-rx')) || 0;
+            var ry = parseFloat(el.style.getPropertyValue('--lq3d-ry')) || 0;
+            var t0 = performance.now();
+            function step(now) {
+                var k = Math.min((now - t0) / 260, 1);
+                var e = 1 - Math.pow(1 - k, 3);
+                setTilt(el, rx * (1 - e), ry * (1 - e));
+                if (k < 1) resetTimers.set(el, requestAnimationFrame(step));
+                else {
+                    resetTimers.delete(el);
+                    el.classList.remove('lq3d-tilt');
+                    el.style.removeProperty('--lq3d-rx');
+                    el.style.removeProperty('--lq3d-ry');
+                }
+            }
+            resetTimers.set(el, requestAnimationFrame(step));
+        }
+
+        document.addEventListener('pointermove', function (e) {
+            var el = e.target && e.target.closest ? e.target.closest(TILT_SELECTOR) : null;
+            if (el && el.classList.contains('hidden')) el = null;
+            if (el !== active) {
+                if (active) release(active);
+                active = el;
+                if (el) start(el);
+            }
+            if (el) update(el, e.clientX, e.clientY);
+        }, { passive: true });
+
+        document.addEventListener('pointerdown', function (e) {
+            if (e.pointerType !== 'touch') return;
+            var el = e.target && e.target.closest ? e.target.closest(TILT_SELECTOR) : null;
+            if (!el || el.classList.contains('hidden')) return;
+            if (active && active !== el) release(active);
+            active = el;
+            start(el);
+            update(el, e.clientX, e.clientY);
+        }, { passive: true });
+
+        function end(e) {
+            if (e.type === 'pointerup' && e.pointerType !== 'touch') return;
+            if (active) { release(active); active = null; }
+        }
+        document.addEventListener('pointerup', end, { passive: true });
+        document.addEventListener('pointercancel', end, { passive: true });
+        document.documentElement.addEventListener('pointerleave', end, { passive: true });
+    }
+
+    /* ---------- 3. WebGL scenes (Three.js) ---------- */
+    function makeHeartGeometry(THREE, depth) {
+        var s = new THREE.Shape();
+        s.moveTo(0, 0.5);
+        s.bezierCurveTo(0, 0.8, -0.45, 1.05, -0.8, 0.8);
+        s.bezierCurveTo(-1.15, 0.55, -1.0, 0.0, -0.6, -0.35);
+        s.bezierCurveTo(-0.35, -0.6, -0.1, -0.8, 0, -1.0);
+        s.bezierCurveTo(0.1, -0.8, 0.35, -0.6, 0.6, -0.35);
+        s.bezierCurveTo(1.0, 0.0, 1.15, 0.55, 0.8, 0.8);
+        s.bezierCurveTo(0.45, 1.05, 0, 0.8, 0, 0.5);
+        var g = new THREE.ExtrudeGeometry(s, {
+            depth: depth, bevelEnabled: true, bevelSegments: isPhone ? 2 : 4, steps: 1,
+            bevelSize: 0.12, bevelThickness: 0.12, curveSegments: isPhone ? 10 : 20
+        });
+        g.center();
+        return g;
+    }
+
+    function makeRenderer(THREE, canvas) {
+        var dpr = window.devicePixelRatio || 1;
+        // Sharp phone screens (2x/3x) hide jagged edges, so skip the costly antialiasing there
+        var renderer = new THREE.WebGLRenderer({ canvas: canvas, alpha: true, antialias: !(isPhone && dpr >= 2), powerPreference: 'low-power' });
+        renderer.setPixelRatio(Math.min(dpr, isPhone ? 1.25 : 1.5));
+        renderer.setClearColor(0x000000, 0);
+        return renderer;
+    }
+
+    function sizeTo(renderer, camera, w, h) {
+        if (!w || !h) return;
+        renderer.setSize(w, h, false);
+        camera.aspect = w / h;
+        camera.updateProjectionMatrix();
+    }
+
+    function disposeScene(scene, renderer) {
+        scene.traverse(function (o) {
+            if (o.geometry) o.geometry.dispose();
+            if (o.material) {
+                (Array.isArray(o.material) ? o.material : [o.material]).forEach(function (m) { m.dispose(); });
+            }
+        });
+        renderer.dispose();
+        if (renderer.forceContextLoss) renderer.forceContextLoss();
+    }
+
+    function makeStars(THREE, count, spread, color, size) {
+        var pos = new Float32Array(count * 3);
+        for (var i = 0; i < count; i++) {
+            pos[i * 3] = (Math.random() - 0.5) * spread;
+            pos[i * 3 + 1] = (Math.random() - 0.5) * spread;
+            pos[i * 3 + 2] = -Math.random() * spread;
+        }
+        var g = new THREE.BufferGeometry();
+        g.setAttribute('position', new THREE.BufferAttribute(pos, 3));
+        var m = new THREE.PointsMaterial({ color: color, size: size, transparent: true, opacity: 0.85, depthWrite: false, blending: THREE.AdditiveBlending });
+        return new THREE.Points(g, m);
+    }
+
+    // Pointer / device tilt shared by all scenes (parallax)
+    var pointer = { x: 0, y: 0 };
+    window.addEventListener('pointermove', function (e) {
+        pointer.x = (e.clientX / window.innerWidth) * 2 - 1;
+        pointer.y = (e.clientY / window.innerHeight) * 2 - 1;
+    }, { passive: true });
+
+    function initWebGL() {
+        var THREE = window.THREE;
+        if (!THREE || !THREE.WebGLRenderer) return; // CDN blocked/offline → skip quietly
+        try {
+            var probe = document.createElement('canvas');
+            if (!(probe.getContext('webgl2') || probe.getContext('webgl'))) return;
+        } catch (e) { return; }
+
+        var scenes = [];
+        var intro = document.getElementById('introOverlay');
+        var lock = document.getElementById('loginOverlay');
+
+        /* --- 3a. Background: floating 3D hearts --- */
+        (function () {
+            var canvas = document.getElementById('lq3d-bg-canvas');
+            if (!canvas) return;
+            var renderer = makeRenderer(THREE, canvas);
+            var scene = new THREE.Scene();
+            var camera = new THREE.PerspectiveCamera(55, 1, 0.1, 100);
+            camera.position.set(0, 0, 14);
+            scene.add(new THREE.AmbientLight(0xffffff, 0.75));
+            var key = new THREE.DirectionalLight(0xffffff, 0.9); key.position.set(4, 6, 8); scene.add(key);
+            var rim = new THREE.PointLight(0xfff1dc, 0.8, 40); rim.position.set(-6, -4, 6); scene.add(rim);
+
+            var geo = makeHeartGeometry(THREE, 0.35);
+            var colorVars = ['--hero-3', '--accent', '--card-border'];
+            var fallbacks = ['#E9C4C4', '#C9A96E', '#0F5A44'];
+            var mats = colorVars.map(function (v, i) {
+                return new THREE.MeshStandardMaterial({ color: cssColor(v, fallbacks[i]), roughness: 0.35, metalness: 0.25, transparent: true, opacity: 0.85 });
+            });
+            var isNarrow = window.innerWidth < 700;
+            var count = reduceMotion ? 6 : (isNarrow ? 14 : 16);
+            // Half of the visible width at a given depth, so hearts spawn where the
+            // screen can actually show them (a tall phone screen is much narrower
+            // than the old fixed ±11 spread).
+            function halfWidthAt(z) {
+                var aspect = (window.innerWidth || 1) / (window.innerHeight || 1);
+                return Math.min(11, Math.tan(27.5 * Math.PI / 180) * (14 - z) * aspect + 0.6);
+            }
+            var hearts = [];
+            for (var i = 0; i < count; i++) {
+                var m = new THREE.Mesh(geo, mats[i % mats.length]);
+                var sc = isNarrow ? 0.45 + Math.random() * 0.5 : 0.35 + Math.random() * 0.55;
+                m.scale.setScalar(sc);
+                var z0 = -Math.random() * 10;
+                m.position.set((Math.random() * 2 - 1) * halfWidthAt(z0), (Math.random() - 0.5) * 16, z0);
+                m.rotation.set(Math.random() * Math.PI, Math.random() * Math.PI, 0);
+                m.userData = { speed: 0.004 + Math.random() * 0.01, spin: 0.002 + Math.random() * 0.008, sway: Math.random() * Math.PI * 2 };
+                scene.add(m);
+                hearts.push(m);
+            }
+
+            var lastColor = 0;
+            scenes.push({
+                canvas: canvas,
+                active: function () { return !isShown(intro) && !isShown(lock); },
+                resize: function () { sizeTo(renderer, camera, window.innerWidth, window.innerHeight); },
+                frame: function (t) {
+                    if (t - lastColor > 1000) { // follow the 5-second theme cycle
+                        lastColor = t;
+                        mats.forEach(function (mat, i) { mat.color.set(cssColor(colorVars[i], fallbacks[i])); });
+                    }
+                    hearts.forEach(function (h) {
+                        var d = h.userData;
+                        if (!reduceMotion) {
+                            h.position.y += d.speed * K;
+                            h.position.x += Math.sin(t * 0.0005 + d.sway) * 0.004 * K;
+                            h.rotation.y += d.spin * K;
+                            h.rotation.x += d.spin * 0.4 * K;
+                            if (h.position.y > 9.5) { h.position.y = -9.5; h.position.x = (Math.random() * 2 - 1) * halfWidthAt(h.position.z); }
+                        }
+                    });
+                    camera.position.x += (pointer.x * 1.2 - camera.position.x) * lerpK(0.04);
+                    camera.position.y += (-pointer.y * 0.8 - camera.position.y) * lerpK(0.04);
+                    camera.lookAt(0, 0, 0);
+                    renderer.render(scene, camera);
+                }
+            });
+        })();
+
+        /* --- 3b. Intro: glowing 3D heart + star warp --- */
+        (function () {
+            if (!intro || !isShown(intro)) return;
+            var canvas = document.createElement('canvas');
+            canvas.className = 'lq3d-overlay-canvas';
+            canvas.setAttribute('aria-hidden', 'true');
+            var stars = document.getElementById('introStars');
+            if (stars && stars.parentNode === intro) intro.insertBefore(canvas, stars.nextSibling);
+            else intro.insertBefore(canvas, intro.firstChild);
+
+            var renderer = makeRenderer(THREE, canvas);
+            var scene = new THREE.Scene();
+            var camera = new THREE.PerspectiveCamera(60, 1, 0.1, 200);
+            camera.position.set(0, 0, 9);
+            scene.add(new THREE.AmbientLight(0xffffff, 0.5));
+            var l1 = new THREE.PointLight(0xffe9d6, 1.6, 50); l1.position.set(4, 4, 6); scene.add(l1);
+            var l2 = new THREE.PointLight(0xc9a96e, 1.2, 50); l2.position.set(-5, -3, 5); scene.add(l2);
+
+            var heart = new THREE.Mesh(
+                makeHeartGeometry(THREE, 0.45),
+                new THREE.MeshStandardMaterial({ color: 0xd9a3a6, emissive: 0x0b3b2e, roughness: 0.25, metalness: 0.4, transparent: true, opacity: 0.55 })
+            );
+            heart.scale.setScalar(1.9);
+            heart.position.y = 0.2;
+            scene.add(heart);
+
+            var starField = makeStars(THREE, reduceMotion ? 250 : (isPhone ? 450 : 700), 60, 0xfbf5ea, 0.09);
+            scene.add(starField);
+            var pos = starField.geometry.attributes.position;
+
+            var removed = false;
+            scenes.push({
+                canvas: canvas,
+                active: function () { return isShown(intro); },
+                done: function () { return removed || !intro.isConnected || intro.style.display === 'none'; },
+                cleanup: function () {
+                    removed = true;
+                    disposeScene(scene, renderer);
+                    if (canvas.parentNode) canvas.parentNode.removeChild(canvas);
+                },
+                resize: function () { sizeTo(renderer, camera, intro.clientWidth || window.innerWidth, intro.clientHeight || window.innerHeight); },
+                frame: function (t) {
+                    var beat = 1 + Math.max(0, Math.sin(t * 0.006)) * 0.06; // heartbeat
+                    heart.scale.setScalar(1.9 * beat);
+                    heart.rotation.y = t * 0.0006;
+                    heart.rotation.x = Math.sin(t * 0.0004) * 0.25;
+                    if (!reduceMotion) {
+                        for (var i = 0; i < pos.count; i++) {
+                            var z = pos.getZ(i) + 0.12 * K;
+                            if (z > 9) { z = -60; pos.setX(i, (Math.random() - 0.5) * 60); pos.setY(i, (Math.random() - 0.5) * 60); }
+                            pos.setZ(i, z);
+                        }
+                        pos.needsUpdate = true;
+                    }
+                    camera.position.x += (pointer.x * 0.8 - camera.position.x) * lerpK(0.05);
+                    camera.position.y += (-pointer.y * 0.5 - camera.position.y) * lerpK(0.05);
+                    camera.lookAt(0, 0, 0);
+                    renderer.render(scene, camera);
+                }
+            });
+        })();
+
+        /* --- 3c. Lock screen: orbiting 3D hearts + rotating starfield --- */
+        (function () {
+            if (!lock) return;
+            var canvas = document.createElement('canvas');
+            canvas.className = 'lq3d-overlay-canvas';
+            canvas.setAttribute('aria-hidden', 'true');
+            var stars = document.getElementById('lockStars');
+            if (stars && stars.parentNode === lock) lock.insertBefore(canvas, stars.nextSibling);
+            else lock.insertBefore(canvas, lock.firstChild);
+
+            var renderer = makeRenderer(THREE, canvas);
+            var scene = new THREE.Scene();
+            var camera = new THREE.PerspectiveCamera(55, 1, 0.1, 200);
+            camera.position.set(0, 1.5, 13);
+            scene.add(new THREE.AmbientLight(0xffffff, 0.55));
+            var l1 = new THREE.PointLight(0xffe9d6, 1.5, 60); l1.position.set(0, 5, 8); scene.add(l1);
+            var l2 = new THREE.PointLight(0xc9a96e, 1.0, 60); l2.position.set(-6, -4, 4); scene.add(l2);
+
+            var ring = new THREE.Group();
+            scene.add(ring);
+            var geo = makeHeartGeometry(THREE, 0.3);
+            var matA = new THREE.MeshStandardMaterial({ color: 0xe9c4c4, roughness: 0.3, metalness: 0.35, transparent: true, opacity: 0.8 });
+            var matB = new THREE.MeshStandardMaterial({ color: 0xc9a96e, roughness: 0.3, metalness: 0.6, transparent: true, opacity: 0.8 });
+            var n = reduceMotion ? 8 : 14;
+            for (var i = 0; i < n; i++) {
+                var a = (i / n) * Math.PI * 2;
+                var h = new THREE.Mesh(geo, i % 2 ? matB : matA);
+                h.position.set(Math.cos(a) * 6.5, Math.sin(a * 2) * 0.6, Math.sin(a) * 6.5);
+                h.scale.setScalar(0.38 + (i % 3) * 0.08);
+                h.userData.phase = a;
+                ring.add(h);
+            }
+            ring.rotation.x = 0.35;
+
+            var starField = makeStars(THREE, reduceMotion ? 200 : (isPhone ? 320 : 500), 50, 0xfbf5ea, 0.07);
+            starField.position.z = 10;
+            scene.add(starField);
+
+            scenes.push({
+                canvas: canvas,
+                active: function () { return isShown(lock) && !lock.classList.contains('unlocked') && !isShown(intro); },
+                resize: function () { sizeTo(renderer, camera, lock.clientWidth || window.innerWidth, lock.clientHeight || window.innerHeight); },
+                frame: function (t) {
+                    if (!reduceMotion) {
+                        ring.rotation.y = t * 0.00025;
+                        ring.children.forEach(function (h) {
+                            h.rotation.y = t * 0.0015 + h.userData.phase;
+                            h.position.y = Math.sin(t * 0.001 + h.userData.phase * 2) * 0.6;
+                        });
+                        starField.rotation.y = t * 0.00004;
+                        starField.rotation.x = t * 0.00002;
+                    }
+                    camera.position.x += (pointer.x * 1.0 - camera.position.x) * lerpK(0.05);
+                    camera.position.y += (1.5 - pointer.y * 0.6 - camera.position.y) * lerpK(0.05);
+                    camera.lookAt(0, 0, 0);
+                    renderer.render(scene, camera);
+                }
+            });
+        })();
+
+        /* --- shared loop: renders only what is visible --- */
+        function resizeAll() { scenes.forEach(function (s) { s.resize(); }); }
+        window.addEventListener('resize', resizeAll);
+        resizeAll();
+
+        var rafId = null;
+        var lastDraw = 0;
+        function loop(t) {
+            rafId = null;
+            if (document.hidden) { lastDraw = 0; return; }
+            var minGap = lowBattery ? 1000 / 20 : (reduceMotion && isPhone ? 1000 / 15 : FRAME_MS);
+            if (minGap && lastDraw && t - lastDraw < minGap - 2) { rafId = requestAnimationFrame(loop); return; }
+            // frame-time factor, clamped so a long pause never makes things jump
+            K = lastDraw ? Math.min(Math.max((t - lastDraw) / (1000 / 60), 0.25), 4) : 1;
+            lastDraw = t;
+            for (var i = scenes.length - 1; i >= 0; i--) {
+                var s = scenes[i];
+                if (s.done && s.done()) { s.cleanup(); scenes.splice(i, 1); continue; }
+                var on = s.active();
+                if (on) {
+                    if (!s.canvas.classList.contains('lq3d-ready')) { s.resize(); s.canvas.classList.add('lq3d-ready'); }
+                    try { s.frame(t); } catch (err) { console.error('3D frame error:', err); s.active = function () { return false; }; }
+                } else if (s.canvas.classList.contains('lq3d-ready')) {
+                    s.canvas.classList.remove('lq3d-ready');
+                }
+            }
+            rafId = requestAnimationFrame(loop);
+        }
+        document.addEventListener('visibilitychange', function () {
+            if (!document.hidden && !rafId) rafId = requestAnimationFrame(loop);
+        });
+        rafId = requestAnimationFrame(loop);
+
+        // Battery saver: drop to 20 fps on phones when the battery is low and not charging
+        if (isPhone && navigator.getBattery) {
+            navigator.getBattery().then(function (b) {
+                function check() { lowBattery = !b.charging && b.level <= 0.2; }
+                check();
+                b.addEventListener('levelchange', check);
+                b.addEventListener('chargingchange', check);
+            }).catch(function () {});
+        }
+    }
+
+    onReady(function () {
+        try { initScreenTransitions(); } catch (e) { console.error('3D transitions error:', e); }
+        try { initCardTilt(); } catch (e) { console.error('3D tilt error:', e); }
+        try { initWebGL(); } catch (e) { console.error('3D scene error:', e); }
     });
 })();
