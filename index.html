@@ -3,13 +3,15 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-    <meta name="theme-color" content="#8B1E3F">
+    <meta name="theme-color" content="#0B3B2E">
        <title>💗 Love Quest · Tasnim</title>
     <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=Great+Vibes&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
 
+       <!-- 🌌 3D HEART BACKGROUND (added) -->
+       <canvas id="lq3d-bg-canvas" aria-hidden="true"></canvas>
        <canvas id="heart-particle-canvas"></canvas>
     <!-- 🎬 CINEMATIC OPENING -->
     <div id="introOverlay">
@@ -114,7 +116,7 @@
                 </div>
                 <div style="margin-top: 28px;">
                     <button id="missMeBtn">🥺 Miss Me?</button>
-                    <button id="whatsappBtn" style="background: #dcf8c6;">💬 Send me a message ❤️</button>
+                    <button id="whatsappBtn">💬 Send me a message ❤️</button>
                 </div>
             </div>
 
@@ -224,8 +226,8 @@
                                 <path id="connectLine" d="" fill="none" stroke="url(#heartGrad)" stroke-width="2"/>
                                 <defs>
                                     <linearGradient id="heartGrad" x1="0" y1="0" x2="1" y2="1">
-                                        <stop offset="0%" stop-color="#D4AF6A"/>
-                                        <stop offset="100%" stop-color="#E8A0B8"/>
+                                        <stop offset="0%" stop-color="#C9A96E"/>
+                                        <stop offset="100%" stop-color="#E9C4C4"/>
                                     </linearGradient>
                                 </defs>
                             </svg>
@@ -543,23 +545,54 @@
                 <button id="backFromFuture" class="future-back-btn">🏠 Back Home</button>
             </div>
 
-            <!-- WHEEL -->
+            <!-- WHEEL — premium redesign -->
             <div id="wheelScreen" class="screen">
                 <div class="wheel-header">
-                    <h2>🎡 Spin My Love</h2>
+                    <span class="wheel-eyebrow">✦ A little game of fate ✦</span>
+                    <h2>Spin My Love</h2>
                     <p class="wheel-sub">Give it a spin, my love — let fate pick your surprise today. ✨</p>
                 </div>
+                <div class="wheel-toolbar">
+                    <button id="wheelSoundBtn" class="wheel-tool-btn" type="button" aria-pressed="true">🔊 Sound on</button>
+                    <button id="wheelEditBtn" class="wheel-tool-btn" type="button">✏️ Edit rewards</button>
+                </div>
                 <div class="wheel-stage">
-                    <div class="wheel-pointer" aria-hidden="true">▼</div>
-                    <div class="wheel-outer-glow"></div>
-                    <canvas id="wheelCanvas" width="500" height="500"></canvas>
+                    <div class="wheel-outer-glow" aria-hidden="true"></div>
+                    <div class="wheel-rim" aria-hidden="true">
+                        <div class="wheel-bulbs" id="wheelBulbs"></div>
+                    </div>
+                    <div class="wheel-disc">
+                        <canvas id="wheelCanvas" width="500" height="500" aria-label="Spin My Love wheel"></canvas>
+                        <div class="wheel-gloss" aria-hidden="true"></div>
+                    </div>
+                    <div class="wheel-pointer" id="wheelPointer" aria-hidden="true">
+                        <svg viewBox="0 0 60 78" width="100%" height="100%">
+                            <defs>
+                                <linearGradient id="wpGold" x1="0" y1="0" x2="1" y2="1">
+                                    <stop offset="0%" stop-color="#F3E3BC"/>
+                                    <stop offset="50%" stop-color="#C9A96E"/>
+                                    <stop offset="100%" stop-color="#8F6F38"/>
+                                </linearGradient>
+                                <radialGradient id="wpGem" cx="40%" cy="35%" r="65%">
+                                    <stop offset="0%" stop-color="#3FA27F"/>
+                                    <stop offset="60%" stop-color="#0F5A44"/>
+                                    <stop offset="100%" stop-color="#062A20"/>
+                                </radialGradient>
+                            </defs>
+                            <path d="M30 76 L8 30 A24 24 0 1 1 52 30 Z" fill="url(#wpGold)" stroke="#7A5C2C" stroke-width="1.2"/>
+                            <circle cx="30" cy="25" r="13" fill="url(#wpGem)" stroke="#F3E3BC" stroke-width="2"/>
+                            <circle cx="26" cy="21" r="3.2" fill="rgba(255,255,255,0.75)"/>
+                        </svg>
+                    </div>
                     <button id="spinBtn" class="spin-center-btn" aria-label="Spin the wheel">
                         <span class="spin-label">SPIN</span>
                         <span class="spin-heart">❤️</span>
                     </button>
                 </div>
+                <p class="wheel-fair-note">Every reward has exactly the same chance 💚</p>
                 <div id="wheelResult" class="wheel-result-card hidden">
-                    <div class="result-header">🎉 YOUR RESULT</div>
+                    <div class="result-seal"><span id="resultEmoji">🎁</span></div>
+                    <div class="result-header">✦ YOUR RESULT ✦</div>
                     <div class="result-title" id="resultTitle"></div>
                     <div class="result-body" id="resultBody"></div>
                     <div class="result-kisses" id="resultKisses"></div>
@@ -568,12 +601,35 @@
                     </div>
                 </div>
                 <button id="backFromWheel" class="back-home-btn" style="margin-top: 16px;">🏠 Back Home</button>
+
+                <!-- Reward editor (bottom sheet) -->
+                <div id="wheelEditor" class="wheel-editor hidden" role="dialog" aria-modal="true" aria-labelledby="wheelEditorTitle">
+                    <div class="wheel-editor-sheet">
+                        <div class="wheel-editor-head">
+                            <div>
+                                <h3 id="wheelEditorTitle">Edit rewards</h3>
+                                <p class="wheel-editor-count" id="wheelEditorCount"></p>
+                            </div>
+                            <button id="wheelEditorClose" class="wheel-editor-close" type="button" aria-label="Close">✕</button>
+                        </div>
+                        <p class="wheel-editor-help">Rename any reward, change its emoji, or write your own message. Original rewards keep their surprise when the message is empty.</p>
+                        <div id="wheelEditorList" class="wheel-editor-list"></div>
+                        <p id="wheelEditorError" class="wheel-editor-error" role="alert"></p>
+                        <div class="wheel-editor-actions">
+                            <button id="wheelAddBtn" class="wheel-editor-add" type="button">＋ Add reward</button>
+                            <button id="wheelResetBtn" class="wheel-editor-reset" type="button">↺ Original rewards</button>
+                        </div>
+                        <button id="wheelSaveBtn" class="wheel-editor-save" type="button">💚 Save wheel</button>
+                    </div>
+                </div>
             </div>
 
             <div id="finalMessageContainer" style="margin-top: 16px;"></div>
         </div>
     </div>
 
+    <!-- 3D engine (added) — the site still works if this fails to load -->
+    <script src="https://cdn.jsdelivr.net/npm/three@0.149.0/build/three.min.js"></script>
     <script src="script.js"></script>
 </body>
 </html>
